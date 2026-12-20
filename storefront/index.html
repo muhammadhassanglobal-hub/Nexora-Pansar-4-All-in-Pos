@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pansar Store — Online Herbal &amp; Dawakhana</title>
+  <script>
+    // =========================================================================
+    //  SIRF YEH 6 LINES CHANGE KAREIN — BAAQI PURI WEBSITE KHUD UPDATE HO GI
+    // =========================================================================
+    window.SHOP_CONFIG = {
+      shopName: "Umer Pansar Store",                 // Shop ka English naam
+      shopUrduName: "عمر پنسار سٹور",                // Shop ka Urdu naam
+      cityOrAddress: "Chowk Azam",                   // Shehar / Address
+      whatsappNumber: "",                            // WhatsApp number (e.g. "0300-1234567") — khali chhor dein to App wala number khud aa jayega
+      syncGmail: "muhammadhassan.global@gmail.com",  // Wohi Gmail jo Nexora Pansaar App mein lagayi hai
+      syncPin: ""                                    // Optional: agar App mein Secret PIN lagaya ho to wohi yahan likhein
+    };
+    // =========================================================================
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f9f6;
+      --surface: #ffffff;
+      --emerald-900: #064e3b;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-100: #d1fae5;
+      --gold-600: #d97706;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(6, 78, 59, 0.07);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    .urdu {
+      font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
+      direction: rtl;
+      line-height: 2;
+    }
+    .topbar {
+      background: linear-gradient(135deg, #052e22 0%, #064e3b 55%, #047857 100%);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: grid; place-items: center; font-size: 1.45rem; flex-shrink: 0;
+    }
+    .brand h1 { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+    .brand-sub {
+      font-size: 0.78rem; color: #a7f3d0;
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 2px;
+    }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(110, 231, 183, 0.45);
+      color: #d1fae5; padding: 2px 8px; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 700;
+    }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      border: none; border-radius: 10px; padding: 9px 14px;
+      font-weight: 700; font-size: 0.88rem; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+      font-family: inherit; text-decoration: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3); }
+    .btn-emerald { background: var(--emerald-700); color: #fff; }
+    .btn-emerald:hover { background: var(--emerald-900); }
+    .btn-emerald:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-outline { background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); }
+    .cart-count-badge {
+      background: #fff; color: #b45309; padding: 1px 7px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 800;
+    }
+
+    .hero { max-width: 1180px; margin: 18px auto 0; padding: 0 16px; }
+    .hero-card {
+      background: linear-gradient(125deg, #064e3b 0%, #0f766e 100%);
+      color: #fff; border-radius: 18px; padding: 22px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap; box-shadow: var(--shadow);
+    }
+    .hero-card h2 { font-size: 1.45rem; font-weight: 800; margin-bottom: 4px; }
+    .hero-urdu { font-size: 1.2rem; color: #fde68a; margin-bottom: 6px; }
+    .hero-card p { font-size: 0.9rem; color: #d1fae5; max-width: 560px; }
+    .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .hero-tag { background: rgba(255, 255, 255, 0.14); padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+
+    .controls {
+      max-width: 1180px; margin: 18px auto 12px; padding: 0 16px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .search-box {
+      display: flex; align-items: center; background: var(--surface);
+      border: 1.5px solid var(--border); border-radius: 12px; padding: 4px 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+    .search-box:focus-within { border-color: var(--emerald-600); }
+    .search-box input {
+      width: 100%; border: none; outline: none; padding: 10px 8px;
+      font-size: 0.95rem; font-family: inherit; background: transparent;
+    }
+    .cat-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .cat-pills::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      white-space: nowrap; border: 1.5px solid var(--border); background: var(--surface);
+      color: var(--text); padding: 7px 14px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: all 0.15s;
+    }
+    .cat-pill.active { background: var(--emerald-900); color: #fff; border-color: var(--emerald-900); }
+
+    .main-wrap { max-width: 1180px; margin: 0 auto 90px; padding: 0 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .product-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
+      gap: 10px; box-shadow: var(--shadow); transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .product-card:hover { transform: translateY(-2px); border-color: #6ee7b7; }
+    .p-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .p-cat { font-size: 0.72rem; font-weight: 700; color: var(--emerald-700); background: var(--emerald-100); padding: 3px 8px; border-radius: 999px; }
+    .p-stock { font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+    .stock-ok { background: #dcfce7; color: #166534; }
+    .stock-low { background: #fef3c7; color: #92400e; }
+    .stock-out { background: #fee2e2; color: #991b1b; }
+    .p-title { font-size: 1.02rem; font-weight: 800; color: var(--text); line-height: 1.3; }
+    .p-urdu { font-size: 1.05rem; color: #334155; margin-top: 2px; }
+    .p-origin { font-size: 0.78rem; color: var(--muted); }
+    .p-price-row { display: flex; align-items: baseline; justify-content: space-between; margin-top: 4px; }
+    .p-price { font-size: 1.18rem; font-weight: 800; color: var(--emerald-900); }
+    .p-unit { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .weight-picks { display: flex; gap: 6px; flex-wrap: wrap; }
+    .w-btn {
+      flex: 1; min-width: 54px; border: 1.5px solid var(--border); background: #f8fafc;
+      color: var(--text); border-radius: 8px; padding: 5px 6px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+    .w-btn.active { border-color: var(--emerald-700); background: var(--emerald-100); color: var(--emerald-900); }
+    .p-add-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
+    .p-calc-price { font-size: 0.86rem; font-weight: 800; color: var(--gold-600); }
+
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      z-index: 60; display: none; justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: 100%; max-width: 440px; background: var(--surface); height: 100%;
+      display: flex; flex-direction: column; box-shadow: -8px 0 30px rgba(0, 0, 0, 0.18);
+    }
+    .drawer-head {
+      padding: 16px 18px; background: var(--emerald-900); color: #fff;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; }
+    .cart-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: #f8fafc;
+    }
+    .cart-item-title { font-weight: 700; font-size: 0.9rem; }
+    .cart-item-sub { font-size: 0.78rem; color: var(--muted); }
+    .rm-btn { border: none; background: #fee2e2; color: var(--danger); width: 28px; height: 28px; border-radius: 8px; cursor: pointer; font-weight: 800; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group label { font-size: 0.82rem; font-weight: 700; color: #334155; }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
+      border-radius: 10px; font-family: inherit; font-size: 0.92rem; outline: none;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--emerald-600); }
+    .summary-box {
+      background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 12px;
+      padding: 12px 14px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .drawer-foot { padding: 14px 18px; border-top: 1px solid var(--border); background: #fff; }
+    .success-box { text-align: center; padding: 20px 10px; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+    .success-icon { width: 60px; height: 60px; border-radius: 50%; background: #dcfce7; color: #16a34a; display: grid; place-items: center; font-size: 2rem; }
+
+    .floating-cart {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 28px); max-width: 520px; background: var(--emerald-900);
+      color: #fff; padding: 12px 16px; border-radius: 14px;
+      box-shadow: 0 10px 28px rgba(6, 78, 59, 0.35);
+      display: none; align-items: center; justify-content: space-between; z-index: 45;
+    }
+    .floating-cart.show { display: flex; }
+
+    .toast {
+      position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 600; z-index: 80; display: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+    .toast.show { display: block; }
+
+    footer { text-align: center; padding: 24px 16px 90px; color: var(--muted); font-size: 0.82rem; }
+    @media (max-width: 600px) {
+      .hero-card { padding: 18px 16px; }
+      .hero-card h2 { font-size: 1.2rem; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">🌿</div>
+        <div>
+          <h1 id="store-name-el">Pansar Store</h1>
+          <div class="brand-sub">
+            <span id="store-addr-el">📍 Main Bazar</span>
+            <span class="live-pill" id="live-pill-el"><span class="live-dot"></span> Live Stock</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a id="header-wa-btn" href="#" target="_blank" class="btn btn-wa" style="display:none;">💬 WhatsApp</a>
+        <button class="btn btn-gold" id="open-cart-btn">
+          🛒 Cart <span class="cart-count-badge" id="header-cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <div>
+        <div class="hero-urdu urdu" id="hero-urdu-el">پنسار سٹور</div>
+        <h2>Khalis Jari Bootiyan, Masalay &amp; Unani Dawakhana</h2>
+        <p>Har product ka live rate aur stock seedha dukan ki app se jura hua hai. Online order karein aur Cash on Delivery hasil karein.</p>
+        <div class="hero-badges">
+          <span class="hero-tag">✅ 100% Khalis Herbs</span>
+          <span class="hero-tag">🚚 Cash on Delivery</span>
+          <span class="hero-tag">🔄 Live Shop Stock</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" id="search-input" placeholder="Search Kalonji, Zafran, Honey, کلونجی, اسگندھ..." />
+    </div>
+    <div class="cat-pills" id="cat-pills"></div>
+  </section>
+
+  <main class="main-wrap">
+    <div id="products-grid" class="grid">
+      <div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);">
+        Live store stock load ho raha hai...
+      </div>
+    </div>
+  </main>
+
+  <div class="floating-cart" id="floating-cart">
+    <div>
+      <div style="font-size:0.78rem;color:#a7f3d0;" id="fc-items-label">0 items selected</div>
+      <div style="font-size:1.05rem;font-weight:800;" id="fc-total-label">Rs. 0</div>
+    </div>
+    <button class="btn btn-gold" id="fc-open-btn">View Cart &amp; Order →</button>
+  </div>
+
+  <!-- CART & CHECKOUT DRAWER -->
+  <div class="drawer-backdrop" id="cart-drawer">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h3 id="drawer-title-el">🛒 Your Order</h3>
+        <button class="btn btn-outline" id="close-cart-btn" style="padding:5px 10px;">✕</button>
+      </div>
+      <div class="drawer-body" id="drawer-body">
+        <div id="cart-items-wrap"></div>
+
+        <div id="checkout-form-wrap" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="summary-box">
+            <div>
+              <div style="font-size:0.8rem;color:#166534;font-weight:700;">Total Payable (Cash on Delivery)</div>
+              <div style="font-size:0.75rem;color:var(--muted);">Bill dukan par confirm hoga</div>
+            </div>
+            <div style="font-size:1.3rem;font-weight:800;color:var(--emerald-900);" id="drawer-total">Rs. 0</div>
+          </div>
+
+          <div class="form-group">
+            <label for="cust-name">Aapka Naam *</label>
+            <input type="text" id="cust-name" placeholder="e.g. Muhammad Ali" required />
+          </div>
+          <div class="form-group">
+            <label for="cust-phone">Mobile / WhatsApp Number *</label>
+            <input type="tel" id="cust-phone" placeholder="03xx-xxxxxxx" required />
+          </div>
+          <div class="form-group">
+            <label for="cust-address">Delivery Address *</label>
+            <textarea id="cust-address" rows="2" placeholder="Mohalla / Street / City" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="cust-note">Koi Khas Hidayat / Nuskha Note (Optional)</label>
+            <input type="text" id="cust-note" placeholder="e.g. Pees kar pack kar dein" />
+          </div>
+        </div>
+
+        <div id="order-success-wrap" class="success-box" style="display:none;">
+          <div class="success-icon">✓</div>
+          <h3 style="color:var(--emerald-900);">Order Successfully Bhej Diya Gaya!</h3>
+          <p style="font-size:0.9rem;color:var(--muted);">
+            Aapka Order No: <strong id="confirmed-order-no" style="color:var(--text);"></strong><br />
+            <span id="confirmed-store-label">Store</span> ki app par aapka order receive ho chuka hai.
+          </p>
+          <a id="wa-confirm-link" href="#" target="_blank" class="btn btn-wa" style="width:100%;display:none;">
+            📲 WhatsApp par bhi Order Bhejein
+          </a>
+          <button class="btn btn-emerald" id="new-order-btn" style="width:100%;">Continue Shopping</button>
+        </div>
+      </div>
+      <div class="drawer-foot" id="drawer-foot">
+        <button class="btn btn-emerald" id="place-order-btn" style="width:100%;padding:13px;font-size:0.98rem;">
+          ✅ Confirm Order (Cash on Delivery)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <footer>
+    <strong id="footer-store-name">Pansar Store</strong> — <span id="footer-store-addr">Pakistan</span><br />
+    Powered by Nexora Pansaar Live Inventory Sync
+  </footer>
+
+  <script>
+    (() => {
+      const FIREBASE_BASE = "https://nexora-pansar-default-rtdb.asia-southeast1.firebasedatabase.app";
+      const CFG = window.SHOP_CONFIG || {};
+
+      function emailToShopCode(email, pin = "") {
+        const cleanEmail = String(email || "").trim().toLowerCase();
+        if (!cleanEmail || !cleanEmail.includes("@")) return "nexora-main";
+        const base = cleanEmail.replace(/@/g, "_at_").replace(/[^a-z0-9_-]/g, "_");
+        const cleanPin = String(pin || "").trim().replace(/[^a-zA-Z0-9]/g, "");
+        return cleanPin ? `${base}__${cleanPin}` : base;
+      }
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const ACTIVE_GMAIL = urlParams.get("gmail") || CFG.syncGmail || "";
+      const ACTIVE_PIN = urlParams.get("pin") || CFG.syncPin || "";
+      const SHOP_CODE = emailToShopCode(ACTIVE_GMAIL, ACTIVE_PIN);
+
+      const state = {
+        store: {
+          shop_name: CFG.shopName || "Pansar Store",
+          shop_urdu_name: CFG.shopUrduName || "پنسار سٹور",
+          shop_address: CFG.cityOrAddress || "Pakistan",
+          shop_phone: CFG.whatsappNumber || ""
+        },
+        products: [],
+        category: "All",
+        search: "",
+        selectedWeight: {},
+        cart: []
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+      function showToast(msg) {
+        const t = $("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => t.classList.remove("show"), 2600);
+      }
+
+      function normalizeWaPhone(raw) {
+        let digits = String(raw || "").replace(/[^0-9]/g, "");
+        if (!digits) return "";
+        if (digits.startsWith("03")) digits = "92" + digits.slice(1);
+        return digits;
+      }
+
+      function getWeightOptions(p) {
+        const unit = (p.unit || "").toLowerCase();
+        if (p.item_type === "tola_precious" || unit === "tola") {
+          return [
+            { qty: 0.5, label: "0.5 Tola" },
+            { qty: 1, label: "1 Tola" },
+            { qty: 2, label: "2 Tola" }
+          ];
+        }
+        if (p.item_type === "loose_weight" || unit === "kg") {
+          return [
+            { qty: 0.1, label: "100g" },
+            { qty: 0.25, label: "250g" },
+            { qty: 0.5, label: "500g" },
+            { qty: 1, label: "1 kg" }
+          ];
+        }
+        const u = p.unit || "pack";
+        return [
+          { qty: 1, label: `1 ${u}` },
+          { qty: 2, label: `2 ${u}` },
+          { qty: 3, label: `3 ${u}` }
+        ];
+      }
+
+      function applyStoreHeader() {
+        const s = state.store;
+        const name = CFG.shopName || s.shop_name || "Pansar Store";
+        const urdu = CFG.shopUrduName || s.shop_urdu_name || "پنسار سٹور";
+        const addr = CFG.cityOrAddress || s.shop_address || "";
+        const phone = CFG.whatsappNumber || s.shop_phone || "";
+
+        document.title = `${name}${addr ? " — " + addr : ""} | ${urdu}`;
+        $("store-name-el").textContent = name;
+        $("store-addr-el").textContent = addr ? "📍 " + addr : "📍 Online Store";
+        $("hero-urdu-el").textContent = addr ? `${urdu} — ${addr}` : urdu;
+        $("drawer-title-el").textContent = `🛒 Order — ${name}`;
+        $("confirmed-store-label").textContent = addr ? `${name} (${addr})` : name;
+        $("footer-store-name").textContent = name;
+        $("footer-store-addr").textContent = addr || "Pakistan";
+        if (addr && $("cust-address")) $("cust-address").placeholder = `Mohalla / Street, ${addr}`;
+
+        const waNum = normalizeWaPhone(phone);
+        const waBtn = $("header-wa-btn");
+        if (waNum) {
+          waBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(`Assalam-o-Alaikum ${name}, mujhe products ke bare mein maloomat chahiye.`)}`;
+          waBtn.style.display = "inline-flex";
+        } else {
+          waBtn.style.display = "none";
+        }
+      }
+
+      async function loadLiveCatalog() {
+        const pubUrl = `${FIREBASE_BASE}/nexora_shops/${SHOP_CODE}/public_catalog.json`;
+        const fullUrl = `${FIREBASE_BASE}/nexora_shops/${SHOP_CODE}.json`;
+        try {
+          let data = null;
+          const r1 = await fetch(pubUrl);
+          if (r1.ok) data = await r1.json();
+
+          if (data && Array.isArray(data.products)) {
+            state.store = {
+              shop_name: CFG.shopName || data.shop_name || "Pansar Store",
+              shop_urdu_name: CFG.shopUrduName || data.shop_urdu_name || "پنسار سٹور",
+              shop_address: CFG.cityOrAddress || data.shop_address || "",
+              shop_phone: CFG.whatsappNumber || data.shop_phone || ""
+            };
+            state.products = data.products;
+          } else {
+            const r2 = await fetch(fullUrl);
+            if (r2.ok) {
+              const full = await r2.json();
+              if (full && Array.isArray(full.products)) {
+                state.store = {
+                  shop_name: CFG.shopName || full.settings?.shop_name || "Pansar Store",
+                  shop_urdu_name: CFG.shopUrduName || full.settings?.shop_urdu_name || "پنسار سٹور",
+                  shop_address: CFG.cityOrAddress || full.settings?.shop_address || "",
+                  shop_phone: CFG.whatsappNumber || full.settings?.shop_phone || ""
+                };
+                state.products = full.products.filter((p) => p.is_active !== false).map((p) => {
+                  const totalStock = Object.values(p.branch_stocks || {}).reduce((a, b) => a + Number(b || 0), 0);
+                  return {
+                    id: p.id,
+                    sku: p.sku || "",
+                    name: p.name,
+                    urdu_name: p.urdu_name || "",
+                    alias_names: p.alias_names || "",
+                    brand_or_origin: p.brand_or_origin || "",
+                    category: p.category || "General",
+                    item_type: p.item_type || "loose_weight",
+                    unit: p.unit || "kg",
+                    sale_price: Number(p.sale_price || 0),
+                    stock_qty: Number(totalStock.toFixed(4))
+                  };
+                });
+              }
+            }
+          }
+
+          if (!state.products.length) {
+            state.products = [
+              { id: 1, name: "Kalonji (Black Seed)", urdu_name: "کلونجی", category: "Seeds & Tukhm", item_type: "loose_weight", unit: "kg", sale_price: 1800, stock_qty: 8.5, brand_or_origin: "Desi / Multan" },
+              { id: 2, name: "Asgandh Nagori (Ashwagandha)", urdu_name: "اسگندھ ناگوری", category: "Jari Booti (Herbs)", item_type: "loose_weight", unit: "kg", sale_price: 2600, stock_qty: 4.25, brand_or_origin: "Premium Root" },
+              { id: 3, name: "Irani Zafran (Saffron)", urdu_name: "ایرانی زعفران", category: "Spices & Masalay", item_type: "tola_precious", unit: "tola", sale_price: 9800, stock_qty: 6.5, brand_or_origin: "Mashhad, Iran" },
+              { id: 4, name: "Pure Sidr Honey (Beri Shehad)", urdu_name: "خالص بیری شہد", category: "Honey & Murabba", item_type: "loose_weight", unit: "kg", sale_price: 3600, stock_qty: 10.0, brand_or_origin: "Karak Raw" }
+            ];
+            $("live-pill-el").innerHTML = `<span class="live-dot" style="background:#fbbf24;"></span> Ready to Sync`;
+          } else {
+            $("live-pill-el").innerHTML = `<span class="live-dot"></span> Live Stock (${state.products.length})`;
+          }
+          applyStoreHeader();
+          renderCategories();
+          renderProducts();
+        } catch (_) {
+          applyStoreHeader();
+          $("live-pill-el").innerHTML = `<span class="live-dot" style="background:#f87171;"></span> Offline`;
+        }
+      }
+
+      function renderCategories() {
+        const cats = ["All", ...new Set(state.products.map((p) => p.category || "General"))];
+        $("cat-pills").innerHTML = cats.map((c) => `
+          <button class="cat-pill ${state.category === c ? "active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>
+        `).join("");
+        $("cat-pills").querySelectorAll(".cat-pill").forEach((btn) => {
+          btn.onclick = () => { state.category = btn.dataset.cat; renderCategories(); renderProducts(); };
+        });
+      }
+
+      function renderProducts() {
+        const q = state.search.trim().toLowerCase();
+        const list = state.products.filter((p) => {
+          if (state.category !== "All" && (p.category || "General") !== state.category) return false;
+          if (!q) return true;
+          const hay = `${p.name} ${p.urdu_name || ""} ${p.alias_names || ""} ${p.category || ""} ${p.brand_or_origin || ""}`.toLowerCase();
+          return hay.includes(q);
+        });
+
+        if (!list.length) {
+          $("products-grid").innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);">Koi product nahi mila.</div>`;
+          return;
+        }
+
+        $("products-grid").innerHTML = list.map((p) => {
+          const stock = Number(p.stock_qty || 0);
+          const outOfStock = stock <= 0;
+          const stockCls = outOfStock ? "stock-out" : (stock <= 2 ? "stock-low" : "stock-ok");
+          const stockTxt = outOfStock ? "Out of Stock" : `In Stock: ${stock} ${p.unit || ""}`;
+
+          const opts = getWeightOptions(p);
+          if (!state.selectedWeight[p.id]) state.selectedWeight[p.id] = opts[Math.min(1, opts.length - 1)];
+          const sel = state.selectedWeight[p.id];
+          const calcPrice = Math.round(Number(p.sale_price || 0) * sel.qty);
+
+          return `
+            <article class="product-card">
+              <div>
+                <div class="p-top">
+                  <span class="p-cat">${esc(p.category || "General")}</span>
+                  <span class="p-stock ${stockCls}">${esc(stockTxt)}</span>
+                </div>
+                <h3 class="p-title" style="margin-top:8px;">${esc(p.name)}</h3>
+                ${p.urdu_name ? `<div class="p-urdu urdu">${esc(p.urdu_name)}</div>` : ""}
+                ${p.brand_or_origin ? `<div class="p-origin">Origin: ${esc(p.brand_or_origin)}</div>` : ""}
+                <div class="p-price-row">
+                  <span class="p-price">Rs. ${Math.round(Number(p.sale_price || 0)).toLocaleString()}</span>
+                  <span class="p-unit">per ${esc(p.unit || "unit")}</span>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div class="weight-picks">
+                  ${opts.map((o, idx) => `
+                    <button type="button" class="w-btn ${sel.qty === o.qty ? "active" : ""}" data-pid="${p.id}" data-idx="${idx}">${esc(o.label)}</button>
+                  `).join("")}
+                </div>
+                <div class="p-add-row">
+                  <span class="p-calc-price">${esc(sel.label)} = Rs. ${calcPrice.toLocaleString()}</span>
+                  <button type="button" class="btn btn-emerald add-cart-btn" data-pid="${p.id}" ${outOfStock ? "disabled" : ""}>
+                    ${outOfStock ? "Out of Stock" : "+ Add to Cart"}
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        $("products-grid").querySelectorAll(".w-btn").forEach((btn) => {
+          btn.onclick = () => {
+            const pid = Number(btn.dataset.pid);
+            const p = state.products.find((x) => x.id === pid);
+            if (!p) return;
+            state.selectedWeight[pid] = getWeightOptions(p)[Number(btn.dataset.idx)];
+            renderProducts();
+          };
+        });
+
+        $("products-grid").querySelectorAll(".add-cart-btn").forEach((btn) => {
+          btn.onclick = () => {
+            const pid = Number(btn.dataset.pid);
+            const p = state.products.find((x) => x.id === pid);
+            if (!p || Number(p.stock_qty || 0) <= 0) return;
+            const sel = state.selectedWeight[pid] || getWeightOptions(p)[0];
+            if (sel.qty > Number(p.stock_qty || 0)) {
+              showToast(`Sirf ${p.stock_qty} ${p.unit} stock mein maujood hai.`);
+              return;
+            }
+            const existing = state.cart.find((c) => c.product_id === pid && c.qty_label === sel.label);
+            if (existing) {
+              existing.count += 1;
+              existing.quantity = Number((existing.base_qty * existing.count).toFixed(4));
+              existing.line_total = Math.round(existing.unit_price * existing.quantity);
+            } else {
+              state.cart.push({
+                product_id: p.id,
+                name: p.name,
+                urdu_name: p.urdu_name || "",
+                unit: p.unit || "",
+                unit_price: Number(p.sale_price || 0),
+                base_qty: sel.qty,
+                count: 1,
+                quantity: sel.qty,
+                qty_label: sel.label,
+                line_total: Math.round(Number(p.sale_price || 0) * sel.qty)
+              });
+            }
+            renderCartUI();
+            showToast(`✅ ${p.name} (${sel.label}) cart mein add ho gaya`);
+          };
+        });
+      }
+
+      function getCartTotal() {
+        return state.cart.reduce((sum, item) => sum + Number(item.line_total || 0), 0);
+      }
+
+      function renderCartUI() {
+        const count = state.cart.reduce((s, c) => s + c.count, 0);
+        const total = getCartTotal();
+        $("header-cart-count").textContent = String(count);
+        $("fc-items-label").textContent = `${count} item${count === 1 ? "" : "s"} in cart`;
+        $("fc-total-label").textContent = `Rs. ${total.toLocaleString()}`;
+        $("floating-cart").classList.toggle("show", count > 0);
+        $("drawer-total").textContent = `Rs. ${total.toLocaleString()}`;
+
+        if (!state.cart.length) {
+          $("cart-items-wrap").innerHTML = `<div style="text-align:center;padding:24px;color:var(--muted);">Aapki cart khali hai. Products select karein.</div>`;
+        } else {
+          $("cart-items-wrap").innerHTML = state.cart.map((c, idx) => `
+            <div class="cart-item">
+              <div>
+                <div class="cart-item-title">${esc(c.name)}</div>
+                <div class="cart-item-sub">${esc(c.count > 1 ? `${c.count} × ${c.qty_label}` : c.qty_label)} — <b>Rs. ${c.line_total.toLocaleString()}</b></div>
+              </div>
+              <button type="button" class="rm-btn" data-idx="${idx}">✕</button>
+            </div>
+          `).join("");
+          $("cart-items-wrap").querySelectorAll(".rm-btn").forEach((b) => {
+            b.onclick = () => { state.cart.splice(Number(b.dataset.idx), 1); renderCartUI(); };
+          });
+        }
+      }
+
+      function openDrawer() {
+        $("order-success-wrap").style.display = "none";
+        $("cart-items-wrap").style.display = "block";
+        $("checkout-form-wrap").style.display = "flex";
+        $("drawer-foot").style.display = "block";
+        renderCartUI();
+        $("cart-drawer").classList.add("open");
+      }
+      function closeDrawer() { $("cart-drawer").classList.remove("open"); }
+
+      $("open-cart-btn").onclick = openDrawer;
+      $("fc-open-btn").onclick = openDrawer;
+      $("close-cart-btn").onclick = closeDrawer;
+      $("cart-drawer").onclick = (e) => { if (e.target === $("cart-drawer")) closeDrawer(); };
+      $("search-input").oninput = (e) => { state.search = e.target.value; renderProducts(); };
+      $("new-order-btn").onclick = () => closeDrawer();
+
+      $("place-order-btn").onclick = async () => {
+        if (!state.cart.length) { showToast("Pehle koi product cart mein add karein."); return; }
+        const name = $("cust-name").value.trim();
+        const phone = $("cust-phone").value.trim();
+        const address = $("cust-address").value.trim();
+        const note = $("cust-note").value.trim();
+        if (!name || !phone || !address) { showToast("Naam, Phone Number aur Address likhna zaroori hai."); return; }
+
+        const btn = $("place-order-btn");
+        btn.disabled = true;
+        btn.textContent = "Order Bheja Ja Raha Hai...";
+
+        const orderNo = "WEB-" + Date.now().toString().slice(-6);
+        const total = getCartTotal();
+        const payload = {
+          order_no: orderNo,
+          status: "pending",
+          customer_name: name,
+          customer_phone: phone,
+          address: address,
+          note: note,
+          payment_method: "Cash on Delivery",
+          total: total,
+          items: state.cart.map((c) => ({
+            product_id: c.product_id,
+            name: c.name,
+            urdu_name: c.urdu_name,
+            unit: c.unit,
+            unit_price: c.unit_price,
+            quantity: c.quantity,
+            qty_label: c.count > 1 ? `${c.count} × ${c.qty_label}` : c.qty_label,
+            line_total: c.line_total
+          })),
+          created_at: new Date().toISOString(),
+          created_ts: Date.now()
+        };
+
+        try {
+          const url = `${FIREBASE_BASE}/nexora_shops/${SHOP_CODE}/online_orders/${orderNo}.json`;
+          const res = await fetch(url, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error("Firebase error " + res.status);
+
+          $("confirmed-order-no").textContent = orderNo;
+          const activePhone = CFG.whatsappNumber || state.store.shop_phone || "";
+          const activeName = CFG.shopName || state.store.shop_name || "Pansar Store";
+          const waNum = normalizeWaPhone(activePhone);
+          const waLink = $("wa-confirm-link");
+          if (waNum) {
+            const lines = payload.items.map((it) => `• ${it.name} (${it.qty_label}) - Rs. ${it.line_total}`).join("\n");
+            const msg = `Assalam-o-Alaikum ${activeName}!\nNew Website Order: *${orderNo}*\nName: ${name}\nPhone: ${phone}\nAddress: ${address}\n\n${lines}\n\n*Total: Rs. ${total.toLocaleString()} (COD)*`;
+            waLink.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
+            waLink.style.display = "inline-flex";
+          } else {
+            waLink.style.display = "none";
+          }
+
+          state.cart = [];
+          renderCartUI();
+          $("cart-items-wrap").style.display = "none";
+          $("checkout-form-wrap").style.display = "none";
+          $("drawer-foot").style.display = "none";
+          $("order-success-wrap").style.display = "flex";
+        } catch (_) {
+          showToast("Order send nahi ho saka. Internet check karein.");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "✅ Confirm Order (Cash on Delivery)";
+        }
+      };
+
+      applyStoreHeader();
+      loadLiveCatalog();
+      setInterval(() => { if (!document.hidden) loadLiveCatalog(); }, 10000);
+    })();
+  </script>
+</body>
+</html>
